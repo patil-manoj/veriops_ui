@@ -1,0 +1,260 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+---
+
+<BaseLayout>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell" id="top">
+    <SiteHeader />
+    <main id="main">
+      <section class="hero section-dark" aria-labelledby="hero-title">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="eyebrow-mark"></span> Strategic finance / for founders</p>
+          <h1 id="hero-title">Startup Finance<br />&amp; VCFO support<br /><em>for Founders.</em></h1>
+          <p class="hero-subtitle">Financial systems for clearer founder decisions.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#contact">Book a Discovery Call <span aria-hidden="true">↗</span></a>
+            <a class="text-link text-link-light" href="#why-veriops">Explore our approach <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-index"><span>01</span><span class="index-rule"></span><span>Finance that moves with you</span></div>
+        </div>
+
+        <div class="finance-board" data-rebuild-board aria-label="Illustration of connected financial signals">
+          <div class="board-topline"><span>DECISION SYSTEM / 01</span><span class="live-indicator"><i></i> IN VIEW</span></div>
+          <div class="board-title">A clearer view<br />of what moves.</div>
+          <div class="chart-wrap">
+            <div class="chart-axis" aria-hidden="true"><span>GROWTH</span><span>CASH FLOW</span><span>RUNWAY</span></div>
+            <svg class="finance-chart" viewBox="0 0 500 220" role="img" aria-labelledby="chart-title chart-desc">
+              <title id="chart-title">An abstract financial decision map</title>
+              <desc id="chart-desc">Three connected paths represent growth, cash flow and runway, converging at a decision point.</desc>
+              <path class="chart-gridline" d="M0 44H500M0 88H500M0 132H500M0 176H500" />
+              <path class="chart-line chart-line-one" d="M8 172 C68 158 76 101 142 122 S220 153 274 98 352 72 402 90 451 50 492 36" />
+              <path class="chart-line chart-line-two" d="M8 92 C66 110 86 82 144 92 S226 69 277 105 344 136 407 112 460 126 492 111" />
+              <path class="chart-line chart-line-three" d="M8 194 C62 176 98 190 150 167 S226 164 280 148 350 154 407 126 455 110 492 98" />
+              <circle class="chart-node" cx="402" cy="90" r="6" />
+              <circle class="chart-node-halo" cx="402" cy="90" r="15" />
+            </svg>
+            <span class="chart-callout">Clarity, at the point of decision <b>↗</b></span>
+          </div>
+          <div class="board-legend">
+            <span><i class="legend-growth"></i> Growth</span>
+            <span><i class="legend-cash"></i> Cash flow</span>
+            <span><i class="legend-runway"></i> Runway</span>
+          </div>
+          <div class="board-foot"><span>STRATEGY / SIGNAL / ACTION</span><span>V — 01</span></div>
+          <div class="rebuild-cursor cursor-one" aria-hidden="true"><span></span></div>
+          <div class="rebuild-cursor cursor-two" aria-hidden="true"><span></span></div>
+          <div class="rebuild-cursor cursor-three" aria-hidden="true"><span></span></div>
+          <div class="rebuild-selection" aria-hidden="true"><span>RUNWAY</span></div>
+        </div>
+        <div class="hero-bottom-note"><span>FINANCE / MADE LEGIBLE</span><span>INDIA · FOUNDER-LED</span></div>
+      </section>
+
+      <section class="signal-strip" aria-label="VeriOps support">
+        <span>01 / SEE THE SIGNAL</span><i></i><span>02 / PLAN THE MOVE</span><i></i><span>03 / BUILD WITH CONFIDENCE</span>
+      </section>
+
+      <section class="decision-section section-paper" id="why-veriops" aria-labelledby="decision-title">
+        <div class="section-kicker"><span>01</span><span>Why VeriOps</span></div>
+        <div class="decision-intro">
+          <h2 id="decision-title">Every decision shapes <em>business momentum.</em></h2>
+          <p>Growth does not happen in a spreadsheet. It happens when founders can see how the numbers connect—and what each move makes possible.</p>
+        </div>
+        <div class="decision-map" aria-label="Growth, cash flow, profitability and capital allocation inform each other">
+          <div class="decision-line decision-line-a"></div>
+          <div class="decision-line decision-line-b"></div>
+          <div class="decision-line decision-line-c"></div>
+          <div class="decision-core"><span>FOUNDER<br />DECISIONS</span><i aria-hidden="true">↗</i></div>
+          <div class="decision-node node-growth"><span class="node-index">01</span><strong>Growth</strong><small>Where to go next</small></div>
+          <div class="decision-node node-cash"><span class="node-index">02</span><strong>Cash flow</strong><small>What the business can carry</small></div>
+          <div class="decision-node node-profit"><span class="node-index">03</span><strong>Profitability</strong><small>What creates durable value</small></div>
+          <div class="decision-node node-capital"><span class="node-index">04</span><strong>Capital allocation</strong><small>Where resources matter most</small></div>
+        </div>
+      </section>
+
+      <section class="questions-section section-ink" aria-labelledby="questions-title">
+        <div class="section-kicker section-kicker-light"><span>02</span><span>The questions behind the numbers</span></div>
+        <div class="questions-layout">
+          <div>
+            <p class="eyebrow">A founder's view</p>
+            <h2 id="questions-title">The questions you can't <em>postpone.</em></h2>
+            <p class="section-lede">When financial data is unclear, even simple decisions become difficult.</p>
+          </div>
+          <ol class="question-list">
+            <li><span>01</span><p>How much runway do we <em>actually</em> have?</p><b aria-hidden="true">↗</b></li>
+            <li><span>02</span><p>Should we raise capital <em>now or later?</em></p><b aria-hidden="true">↗</b></li>
+            <li><span>03</span><p>Why is cash reducing despite revenue growth?</p><b aria-hidden="true">↗</b></li>
+            <li><span>04</span><p>Which financial metrics <em>actually matter?</em></p><b aria-hidden="true">↗</b></li>
+          </ol>
+        </div>
+        <div class="questions-bottom"><span>THE RIGHT QUESTION CHANGES THE NEXT MOVE.</span><span>VERIOPS / 02</span></div>
+      </section>
+
+      <section class="strategy-section section-paper" aria-labelledby="strategy-title">
+        <div class="section-kicker"><span>03</span><span>Strategic finance</span></div>
+        <div class="strategy-heading">
+          <h2 id="strategy-title">Turn financial information<br />into <em>forward motion.</em></h2>
+          <p>VeriOps helps founders build visibility, plan ahead, and understand the trade-offs behind important business moves.</p>
+        </div>
+        <div class="strategy-list">
+          <article class="strategy-row">
+            <span class="row-index">01</span><h3>Financial<br />visibility</h3>
+            <p>Build a clear understanding of the business through financial reporting, cash flow visibility, and performance tracking.</p>
+            <span class="row-symbol" aria-hidden="true">↗</span>
+          </article>
+          <article class="strategy-row">
+            <span class="row-index">02</span><h3>Financial<br />planning</h3>
+            <p>Plan budgets, forecasts, runway, and scenarios before committing resources.</p>
+            <span class="row-symbol" aria-hidden="true">↗</span>
+          </article>
+          <article class="strategy-row">
+            <span class="row-index">03</span><h3>Fundraising<br />support</h3>
+            <p>Prepare for fundraising with clarity on capital requirements, runway, financial models, and investor reporting.</p>
+            <span class="row-symbol" aria-hidden="true">↗</span>
+          </article>
+          <article class="strategy-row">
+            <span class="row-index">04</span><h3>Decision<br />support</h3>
+            <p>Translate financial information into strategic decisions.</p>
+            <span class="row-symbol" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="services-section section-lime" id="services" aria-labelledby="services-title">
+        <div class="section-kicker"><span>04</span><span>Our services</span></div>
+        <div class="services-heading">
+          <h2 id="services-title">A finance function<br />built for <em>what's next.</em></h2>
+          <p>VeriOps supports startup founders across strategic finance, reporting, compliance, and audit coordination.</p>
+        </div>
+        <div class="services-list">
+          <article class="service-item">
+            <span class="service-number">01 / RECORD</span>
+            <h3>Accounting &amp;<br />Financial Reporting</h3>
+            <p>Reliable financial records, reporting, and management information for better business visibility.</p>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="service-item">
+            <span class="service-number">02 / PLAN</span>
+            <h3>VCFO<br />Services</h3>
+            <p>Strategic finance support for runway, budgeting, forecasting, hiring, capital allocation and management reporting.</p>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="service-item">
+            <span class="service-number">03 / PROTECT</span>
+            <h3>Compliance<br />Management</h3>
+            <p>Ongoing support for finance, tax, and statutory compliance requirements so founders can stay focused on business priorities.</p>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="service-item">
+            <span class="service-number">04 / PREPARE</span>
+            <h3>Audit &amp;<br />Assurance</h3>
+            <p>Audit preparation, documentation, coordination, and liaison with partner CA firms for statutory audits, reviews, and assurance-related requirements.</p>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+        <div class="services-footnote"><span>THE RIGHT SUPPORT, AT THE RIGHT STAGE.</span><span>VERIOPS / 04</span></div>
+      </section>
+
+      <section class="industries-section section-paper" id="industries" aria-labelledby="industries-title">
+        <div class="section-kicker"><span>05</span><span>Industries we support</span></div>
+        <div class="industries-heading">
+          <h2 id="industries-title">Different businesses.<br /><em>Different signals.</em></h2>
+          <p>VeriOps works with founders and businesses where financial visibility, planning, compliance, and decision-making are critical.</p>
+        </div>
+        <div class="industry-list">
+          <article class="industry-row">
+            <span class="industry-number">01</span><h3>Software<br />&amp; DeepTech</h3>
+            <p>Strategic finance support for runway, fundraising readiness, hiring, burn, forecasting, and capital allocation decisions.</p>
+            <span class="industry-glyph glyph-software" aria-hidden="true"><i></i><i></i><i></i></span>
+          </article>
+          <article class="industry-row">
+            <span class="industry-number">02</span><h3>Ecommerce</h3>
+            <p>Finance systems for cash flow visibility, margins, working capital, inventory-linked decisions, growth spends, and profitability tracking.</p>
+            <span class="industry-glyph glyph-commerce" aria-hidden="true"><i></i><i></i><i></i></span>
+          </article>
+          <article class="industry-row">
+            <span class="industry-number">03</span><h3>Manufacturing</h3>
+            <p>Financial reporting, cost visibility, working capital planning, compliance coordination, audit support, and management reporting.</p>
+            <span class="industry-glyph glyph-manufacturing" aria-hidden="true"><i></i><i></i><i></i></span>
+          </article>
+          <article class="industry-row">
+            <span class="industry-number">04</span><h3>Healthcare<br />&amp; Pharma</h3>
+            <p>Finance, compliance, reporting, working capital, and management support for healthcare businesses, pharmacies, clinics, and pharma-linked operations.</p>
+            <span class="industry-glyph glyph-health" aria-hidden="true"><i></i><i></i><i></i></span>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-section section-dark" id="about" aria-labelledby="about-title">
+        <div class="about-grid" aria-hidden="true"></div>
+        <div class="section-kicker section-kicker-light"><span>06</span><span>About VeriOps</span></div>
+        <div class="about-layout">
+          <div class="about-heading">
+            <p class="eyebrow">A different kind of finance partner</p>
+            <h2 id="about-title">Finance should support decisions, <em>not just reporting.</em></h2>
+          </div>
+          <div class="about-copy">
+            <p>VeriOps is a strategic finance and VCFO firm helping founders build stronger finance systems.</p>
+            <p>We believe finance should go beyond accounting and reporting.</p>
+            <p>By building visibility, planning systems, and decision-support processes, VeriOps helps founders understand trade-offs, prepare for uncertainty, and move forward with confidence.</p>
+            <a class="text-link text-link-light" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="founder-profile">
+          <div class="founder-portrait" role="img" aria-label="Portrait photograph of Rakesh S.J. to be added">
+            <div class="portrait-frame"><span>RS</span><i></i></div>
+            <span class="portrait-caption">FOUNDER / VERIOPS</span>
+          </div>
+          <div class="founder-bio">
+            <span class="founder-label">THE FOUNDER</span>
+            <h3>Rakesh S.J.</h3>
+            <p class="founder-role">Founder, VeriOps · Chartered Accountant</p>
+            <p>Rakesh S.J. founded VeriOps to help founders bring more structure, clarity, and financial discipline into business decision-making.</p>
+            <p>As a Chartered Accountant with experience across startup finance, reporting, compliance, and internal control, his work focuses on connecting financial information with the decisions founders need to make.</p>
+            <a href="mailto:rakesh@veriops.in">rakesh@veriops.in <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="about-foot"><span>STRUCTURE / CLARITY / DISCIPLINE</span><span>VERIOPS / 06</span></div>
+      </section>
+
+      <section class="final-cta section-paper" aria-labelledby="cta-title">
+        <div class="cta-orbit" aria-hidden="true"><i></i><i></i><i></i><span>V</span></div>
+        <div>
+          <p class="eyebrow">Make the next move with clarity</p>
+          <h2 id="cta-title">Build the finance function your <em>next stage requires.</em></h2>
+          <p>Whether you are growing, preparing for investors, strengthening reporting, or improving compliance, VeriOps helps you put the right finance systems in place.</p>
+          <a class="button button-dark" href="#contact">Book a Discovery Call <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="contact-section section-ink" id="contact" aria-labelledby="contact-title">
+        <div class="section-kicker section-kicker-light"><span>07</span><span>Get in touch</span></div>
+        <div class="contact-layout">
+          <div class="contact-copy">
+            <p class="eyebrow">A clearer next step starts here</p>
+            <h2 id="contact-title">Let's build the finance foundation your <em>next stage requires.</em></h2>
+            <p>Share where your business stands today, and VeriOps will help you identify the finance support, systems, and structure needed to move forward.</p>
+            <a class="contact-email" href="mailto:rakesh@veriops.in">rakesh@veriops.in <span aria-hidden="true">↗</span></a>
+            <span class="contact-side-note">START WITH A CONVERSATION.<br />BUILD FROM WHAT MATTERS.</span>
+          </div>
+          <form class="contact-form" action="/api/contact" method="post" data-contact-form>
+            <div class="form-pair">
+              <label for="contact-name">Name <span>*</span><input id="contact-name" name="name" autocomplete="name" maxlength="100" required /></label>
+              <label for="contact-company">Company<input id="contact-company" name="company" autocomplete="organization" maxlength="120" /></label>
+            </div>
+            <label for="contact-email">Email <span>*</span><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+            <label for="contact-message">Message <span>*</span><textarea id="contact-message" name="message" rows="4" maxlength="3000" required></textarea></label>
+            <div class="form-trap" aria-hidden="true"><label for="contact-website">Leave this field empty<input id="contact-website" name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <button class="button button-lime form-submit" type="submit">Send Message <span aria-hidden="true">↗</span></button>
+            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+            <p class="form-privacy">Your details are used only to respond to this enquiry.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+  </div>
+</BaseLayout>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#17231f"/>
+  <path d="M0 500H1200M0 410H1200M0 320H1200M0 230H1200M0 140H1200M120 0V630M300 0V630M480 0V630M660 0V630M840 0V630M1020 0V630" stroke="#fff" stroke-opacity=".07"/>
+  <circle cx="1020" cy="142" r="220" fill="#d9fa66" fill-opacity=".08"/>
+  <path d="M600 360 720 284 805 318 905 220 1040 250" fill="none" stroke="#d9fa66" stroke-width="4"/>
+  <circle cx="905" cy="220" r="7" fill="#d9fa66"/>
+  <text x="88" y="130" fill="#d9fa66" font-family="Arial,sans-serif" font-size="21" letter-spacing="5">STRATEGIC FINANCE / VERIOPS</text>
+  <text x="84" y="286" fill="#f3f2e9" font-family="Georgia,serif" font-size="74">Clarity for the</text>
+  <text x="84" y="372" fill="#f3f2e9" font-family="Georgia,serif" font-size="74">decisions ahead.</text>
+  <text x="88" y="460" fill="#a9b5ad" font-family="Arial,sans-serif" font-size="25">Financial systems for clearer founder decisions.</text>
+</svg>

@@ -1,0 +1,73 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "VeriOps — Strategic Finance & Virtual CFO for Founders",
+  description = "Strategic finance, Virtual CFO support, reporting and compliance for startup founders. Build financial systems for clearer founder decisions with VeriOps.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17231f" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.url.href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VeriOps" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:image" content="https://veriops.in/og-veriops.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://veriops.in/og-veriops.svg" />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://veriops.in/#organization",
+          name: "VeriOps",
+          url: "https://veriops.in/",
+          email: "rakesh@veriops.in",
+          description: "Strategic finance and Virtual CFO support for founders.",
+          founder: { "@id": "https://veriops.in/#founder" },
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://veriops.in/#service",
+          name: "VeriOps",
+          url: "https://veriops.in/",
+          email: "rakesh@veriops.in",
+          description: "Startup finance consulting, Virtual CFO services, financial reporting, compliance management and audit coordination.",
+          areaServed: "India",
+          founder: { "@id": "https://veriops.in/#founder" },
+        },
+        {
+          "@type": "Person",
+          "@id": "https://veriops.in/#founder",
+          name: "Rakesh S.J.",
+          jobTitle: "Founder, VeriOps · Chartered Accountant",
+          worksFor: { "@id": "https://veriops.in/#organization" },
+        },
+      ],
+    })} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>
