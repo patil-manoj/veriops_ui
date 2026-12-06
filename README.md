@@ -18,8 +18,11 @@ Connect this GitHub repository to a Cloudflare Pages project and use:
 - **Production branch:** `main`
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
+- **Pages deploy command (if your build system asks for one):** `npm run deploy`
 
-The included `wrangler.toml` identifies the Pages project as `veriops`. Set these **encrypted Pages Function secrets/environment variables** in the Cloudflare dashboard:
+The `deploy` script runs `wrangler pages deploy` for the Pages project named `veriops`. If you named your project differently, update `--project-name` in the script. Do not use `wrangler deploy`: that deploys a Worker, not this Pages site. If you connected the repository using Cloudflare Pages Git integration, leave any custom deploy command unset; Pages handles deployment after the build.
+
+If running the deploy script through a generic CI/build system, provide `CLOUDFLARE_ACCOUNT_ID` and a scoped `CLOUDFLARE_API_TOKEN` as encrypted environment secrets. Set these **encrypted Pages Function secrets/environment variables** in the Cloudflare dashboard:
 
 - `RESEND_API_KEY` — a Resend API key allowed to send email.
 - `RESEND_FROM_EMAIL` — a sender address on a domain verified with Resend, for example `VeriOps <website@your-verified-domain>`.
