@@ -1,0 +1,189 @@
+---
+---
+<div class="rebuild-entry">
+  <button class="rebuild-launch" type="button" data-rebuild-open aria-haspopup="dialog" aria-controls="veriops-rebuild">
+    <span class="rebuild-launch-mark" aria-hidden="true">✳</span>
+    <span><strong>Watch this page rebuild</strong><small>Interactive visual demo · 8 cursor agents</small></span>
+    <span class="rebuild-launch-arrow" aria-hidden="true">↗</span>
+  </button>
+</div>
+
+<div class="rebuild-overlay" id="veriops-rebuild" data-rebuild-overlay hidden role="dialog" aria-modal="true" aria-labelledby="rebuild-title">
+  <canvas class="rebuild-canvas" data-rebuild-canvas aria-hidden="true"></canvas>
+  <div class="rebuild-hud">
+    <div class="rebuild-hud-brand"><span class="rebuild-hud-mark">V.</span><span><strong id="rebuild-title">VERIOPS / REBUILD MODE</strong><small>LIVE PAGE BLUEPRINT · LOCAL VISUAL SIMULATION</small></span></div>
+    <div class="rebuild-hud-status"><i></i><span data-rebuild-status>SCANNING PAGE</span></div>
+    <div class="rebuild-hud-actions">
+      <button type="button" data-rebuild-restart>Replay</button>
+      <button type="button" data-rebuild-close>Go live <span aria-hidden="true">×</span></button>
+    </div>
+  </div>
+  <div class="rebuild-caption"><span data-rebuild-count>0</span> ELEMENTS MAPPED <i></i> 8 DESIGN AGENTS <i></i> VIEWPORT ONLY</div>
+</div>
+
+<script>
+  const launch = document.querySelector<HTMLButtonElement>("[data-rebuild-open]");
+  const overlay = document.querySelector<HTMLElement>("[data-rebuild-overlay]");
+  const canvas = overlay?.querySelector<HTMLCanvasElement>("[data-rebuild-canvas]");
+  const status = overlay?.querySelector<HTMLElement>("[data-rebuild-status]");
+  const count = overlay?.querySelector<HTMLElement>("[data-rebuild-count]");
+  const closeButton = overlay?.querySelector<HTMLButtonElement>("[data-rebuild-close]");
+  const restartButton = overlay?.querySelector<HTMLButtonElement>("[data-rebuild-restart]");
+  const context = canvas?.getContext("2d");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const agentColors = ["#d9fa66", "#74d6c1", "#eea47b", "#a99af4", "#f1c86b", "#82b8ee", "#e99bc0", "#a7d38c"];
+  const agentNames = ["STRATEGY", "FINANCE", "RUNWAY", "GROWTH", "REPORTING", "CAPITAL", "INSIGHT", "OPS"];
+  let blueprint: Array<{x:number;y:number;w:number;h:number;text:string;fill:string;stroke:string;font:string}> = [];
+  let frame = 0;
+  let startedAt = 0;
+  let raf = 0;
+  let running = false;
+  let previousFocus: HTMLElement | null = null;
+
+  function scanPage() {
+    if (!overlay) return [];
+    const bounds = { width: window.innerWidth, height: window.innerHeight };
+    return Array.from(document.querySelectorAll<HTMLElement>("body *"))
+      .filter((element) => !overlay.contains(element) && !element.closest("script,style,noscript,svg,canvas") && !element.matches("button,a,input,textarea,select") )
+      .map((element) => {
+        const rect = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        const text = (element.childElementCount < 3 ? element.innerText : "").trim().replace(/\s+/g, " ").slice(0, 84);
+        return { rect, style, text };
+      })
+      .filter(({rect,style,text}) => rect.width > 22 && rect.height > 12 && rect.bottom > 0 && rect.right > 0 && rect.top < bounds.height && rect.left < bounds.width && style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) > 0 && (text.length > 2 || style.backgroundColor !== "rgba(0, 0, 0, 0)" || style.borderTopWidth !== "0px"))
+      .slice(0, 260)
+      .map(({rect,style,text}) => ({
+        x: rect.left, y: rect.top, w: rect.width, h: rect.height, text,
+        fill: style.backgroundColor, stroke: style.borderTopColor, font: style.font,
+      }));
+  }
+
+  function resizeCanvas() {
+    if (!canvas || !context) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(window.innerWidth * ratio);
+    canvas.height = Math.round(window.innerHeight * ratio);
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  function drawGrid(ctx: CanvasRenderingContext2D, w: number, h: number) {
+    ctx.strokeStyle = "rgba(217,250,102,.075)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+  }
+
+  function render(now: number) {
+    if (!context || !canvas || !running) return;
+    const w = window.innerWidth, h = window.innerHeight;
+    const elapsed = now - startedAt;
+    const duration = reduceMotion.matches ? 1200 : 7200;
+    const progress = Math.min(1, elapsed / duration);
+    context.clearRect(0,0,w,h);
+    context.fillStyle = "#101a16";
+    context.fillRect(0,0,w,h);
+    drawGrid(context,w,h);
+
+    const reveal = reduceMotion.matches ? 1 : Math.min(1, Math.max(0, (progress - .08) / .72));
+    const visible = Math.floor(blueprint.length * reveal);
+    blueprint.forEach((item,index) => {
+      if (index >= visible) return;
+      const local = reduceMotion.matches ? 1 : Math.min(1, Math.max(0, (progress * 1.18 - index / Math.max(1,blueprint.length) * .88) * 5));
+      if (local <= 0) return;
+      const cx = item.x + item.w / 2, cy = item.y + item.h / 2;
+      const scale = .08 + .92 * local;
+      const bw = item.w * scale, bh = item.h * scale;
+      context!.save();
+      context!.globalAlpha = .22 + .78 * local;
+      context!.fillStyle = "rgba(236,242,229,.035)";
+      context!.fillRect(cx-bw/2,cy-bh/2,bw,bh);
+      context!.strokeStyle = item.stroke && item.stroke !== "rgba(0, 0, 0, 0)" ? item.stroke : "rgba(217,250,102,.62)";
+      context!.lineWidth = 1;
+      context!.strokeRect(cx-bw/2,cy-bh/2,bw,bh);
+      if (item.text && local > .42) {
+        context!.save();
+        context!.beginPath();
+        context!.rect(item.x+5,item.y+3,Math.max(0,item.w-10),Math.max(0,item.h-6));
+        context!.clip();
+        context!.fillStyle = "rgba(236,242,229,.84)";
+        context!.font = "10px ui-monospace, SFMono-Regular, monospace";
+        context!.fillText(item.text.slice(0, Math.max(1,Math.floor(item.text.length * Math.min(1,(local-.42)*2.2)))),item.x+7,item.y+Math.min(item.h-3,16));
+        context!.restore();
+      }
+      if (local > .85 && item.w > 34 && item.h > 18) {
+        context!.fillStyle = "#d9fa66";
+        context!.font = "8px ui-monospace, monospace";
+        context!.fillText(Math.round(item.w)+" × "+Math.round(item.h),item.x,item.y-4);
+      }
+      context!.restore();
+    });
+
+    const agentCount = 8;
+    for (let i=0;i<agentCount;i++) {
+      const target = blueprint[(Math.floor(progress * blueprint.length * 1.35) + i * 11) % Math.max(1,blueprint.length)];
+      if (!target) continue;
+      const phase = (elapsed / (reduceMotion.matches ? 1 : 1700) + i * .73) % 1;
+      const x = target.x + target.w * (.12 + .76 * phase);
+      const y = target.y + target.h * (.18 + .64 * ((phase * 1.7 + i*.19) % 1));
+      context.save();
+      context.translate(x,y);
+      context.fillStyle = agentColors[i];
+      context.strokeStyle = "#101a16";
+      context.lineWidth = 1;
+      context.beginPath(); context.moveTo(0,0); context.lineTo(0,17); context.lineTo(5,12); context.lineTo(9,20); context.lineTo(13,18); context.lineTo(9,10); context.lineTo(17,10); context.closePath(); context.fill(); context.stroke();
+      context.font = "8px ui-monospace, monospace";
+      const labelWidth = context.measureText(agentNames[i]).width + 12;
+      context.fillStyle = agentColors[i];
+      context.fillRect(13,17,labelWidth,15);
+      context.fillStyle = "#101a16";
+      context.fillText(agentNames[i],19,27);
+      context.restore();
+    }
+
+    if (status) status.textContent = progress >= 1 ? "BLUEPRINT COMPLETE" : progress < .18 ? "SCANNING PAGE" : "RECONSTRUCTING ELEMENTS";
+    if (count) count.textContent = String(visible);
+    if (progress < 1) raf = requestAnimationFrame(render);
+    else running = false;
+  }
+
+  function start() {
+    if (!overlay || !canvas || !context) return;
+    cancelAnimationFrame(raf);
+    blueprint = scanPage();
+    resizeCanvas();
+    startedAt = performance.now();
+    running = true;
+    if (count) count.textContent = "0";
+    if (status) status.textContent = "SCANNING PAGE";
+    raf = requestAnimationFrame(render);
+  }
+
+  function open() {
+    if (!overlay || !launch) return;
+    previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : launch;
+    overlay.hidden = false;
+    document.body.classList.add("rebuild-mode-active");
+    start();
+    closeButton?.focus();
+  }
+
+  function close() {
+    if (!overlay) return;
+    overlay.hidden = true;
+    document.body.classList.remove("rebuild-mode-active");
+    running = false;
+    cancelAnimationFrame(raf);
+    previousFocus?.focus();
+  }
+
+  launch?.addEventListener("click", open);
+  closeButton?.addEventListener("click", close);
+  restartButton?.addEventListener("click", start);
+  window.addEventListener("resize", () => { if (!overlay?.hidden) { resizeCanvas(); start(); } });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && overlay && !overlay.hidden) close();
+  });
+</script>
