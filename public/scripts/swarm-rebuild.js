@@ -3631,10 +3631,7 @@
         if (e.key === "Escape") {
           e.stopPropagation();
           stop(false);
-        } else if ((e.key === "m" || e.key === "M") && !e.metaKey && !e.ctrlKey && !e.altKey) {
-          this.sfx.setOn(!this.sfx.on);
-            }
-        this.unlockSound();
+        }
       }, true);
       if (!this.env.isRoot) {
         on(this.view.host, "wheel", (e) => {
@@ -3657,26 +3654,9 @@
       });
     }
 
-    unlockSound() {
-      if (this.dead || !this.sfx || !this.sfx.blocked) return;
-      this.sfx.resume();
-      setTimeout(() => this.renderSoundBtn(), 80);
-    }
+    unlockSound() {}
 
-    renderSoundBtn() {
-      const b = this.view.root.querySelector('[data-a="sound"]');
-      if (!b || !this.sfx) return;
-      const tap = this.sfx.on && this.sfx.blocked;
-      const key = this.sfx.on ? (tap ? "tap" : "on") : "off";
-      if (b._k === key) return;
-      b._k = key;
-      b.classList.toggle("off", key === "off");
-      b.classList.toggle("tap", tap);
-      const waves = '<path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8"/>';
-      const mute = '<path d="M11 6l4 4M15 6l-4 4"/>';
-      b.innerHTML = `${SPK_ICON}${key === "off" ? mute : waves}</svg>${tap ? "<span>Tap for sound</span>" : ""}`;
-      b.title = key === "off" ? "Sound off (M)" : "Sound on (M)";
-    }
+    renderSoundBtn() {}
 
     frame(now) {
       if (this.dead) return;
@@ -3689,7 +3669,6 @@
         if (!this._hudT || now - this._hudT > 200) {
           this._hudT = now;
           this.updateHud();
-          this.renderSoundBtn();
         }
       } catch (err) {
         console.error("[swarm-rebuild]", err);
