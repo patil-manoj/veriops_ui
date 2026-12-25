@@ -3736,7 +3736,6 @@
       v.dots.innerHTML = "";
       v.root.querySelector('[data-a="live"]').hidden = false;
       v.root.querySelector('[data-a="replay"]').hidden = false;
-      v.root.querySelector('[data-a="tour"]').hidden = true;
       v.root.querySelector('[data-a="speed"]').hidden = true;
       this.tour = false;
     }
