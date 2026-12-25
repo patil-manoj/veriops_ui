@@ -3580,6 +3580,10 @@
       if (wait > 0) await sleep(wait);
       if (this.dead) return;
       this.engine.start();
+      // Fail-safe: restore the real page even if the reconstruction gets stuck.
+      this.revealTimer = setTimeout(() => {
+        if (!this.dead) stop(true);
+      }, 15000);
     }
 
     async scan() {
@@ -3720,9 +3724,16 @@
       v.root.querySelector('[data-a="replay"]').hidden = false;
       v.root.querySelector('[data-a="speed"]').hidden = true;
       this.tour = false;
+      // Show the real website again as soon as the visual reconstruction finishes.
+      // The canvas is only a temporary effect; it must never replace site content.
+      clearTimeout(this.revealTimer);
+      this.revealTimer = setTimeout(() => {
+        if (!this.dead) stop(true);
+      }, 900);
     }
 
     destroy(reveal) {
+      clearTimeout(this.revealTimer);
       unhidePage();
       if (this.sfx) {
         if (reveal) this.sfx.release();
@@ -3762,6 +3773,8 @@
         setTimeout(() => {
           this.view.host.remove();
           try {
+            const hStyle = document.getElementById("__swarm_hide_style");
+            if (hStyle) hStyle.remove();
             for (const v of document.querySelectorAll("video")) {
               try { v.play().catch(() => {}); } catch(_) {}
             }
