@@ -33,9 +33,9 @@
   const RED = "#F24822";
   const RULER = 20;
   const MIN_AGENTS = 8;
-  const MAX_AGENTS = 48;
-  const FLOCK_AGENTS = 36;
-  const INTRO_AGENTS = 18;
+  const MAX_AGENTS = 18;
+  const FLOCK_AGENTS = 14;
+  const INTRO_AGENTS = 8;
   const MAX_ITEMS = 4000;
   const MAX_WORLD_H = 40000;
   const SVGNS = "http://www.w3.org/2000/svg";
@@ -1530,7 +1530,7 @@
 .intro.gone{opacity:0;transform:translate(-50%,-50%) scale(.9)}
 .intro img{display:block;width:60px;height:60px;object-fit:contain;filter:grayscale(1);opacity:.42;border-radius:14px}
 .intro .mono{width:60px;height:60px;border-radius:16px;background:#D7DADE;color:#fff;font:700 30px/60px Inter,system-ui,sans-serif;text-align:center}
-.hud{position:absolute;left:50%;bottom:20px;transform:translate(-50%,18px);opacity:0;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;background:rgba(30,30,30,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.07);font:500 12px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:auto;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1);white-space:nowrap;user-select:none;z-index:5}
+.hud{display:none!important}
 .hud.on{opacity:1;transform:translate(-50%,0)}
 .hud .dots{display:flex;padding-left:5px}
 .hud .dots i{display:block;width:18px;height:18px;margin-left:-5px;border-radius:50%;border:2px solid #1e1e1e;font:700 9px/14px Inter,system-ui,sans-serif;font-style:normal;text-align:center;color:#fff;transition:background .3s}
@@ -3487,7 +3487,7 @@
       this.tour = false;
       this.tourV = 0;
       this.tourAcc = 0;
-      this.speeds = [1, 2, 3];
+      this.speeds = [2.5];
       this.speedIx = 0;
       this.complete = false;
       this.timing = {};
@@ -3534,30 +3534,17 @@
       this.view.bg.classList.add("on");
       this.view.intro.classList.add("on");
       this.view.hud.classList.add("on");
-      const speedBtn = this.view.hud.querySelector('[data-a="speed"]');
-      if (speedBtn) { speedBtn.textContent = "1×"; }
-      this.engine.speed = 1;
+      this.engine.speed = 2.5;
       const mark = (k) => (this.timing[k] = Math.round(performance.now() - this.t0));
-      await sleep(520);
+      await nextFrame();
       await unhidePage();
       mark("blank");
       if (this.dead) return;
-      // Reveal elements hidden by scroll animations (IntersectionObserver, AOS, animate-on-scroll)
-      try {
-        const scrollEls = document.querySelectorAll('.animate-on-scroll, [data-aos], [class*="reveal"], [class*="fade-in"], .bento-item, .bento-grid > *');
-        scrollEls.forEach((el) => {
-          el.classList.add("visible", "aos-animate", "revealed");
-          el.style.setProperty("opacity", "1", "important");
-          el.style.setProperty("transform", "none", "important");
-          el.style.setProperty("visibility", "visible", "important");
-        });
-      } catch (_) {}
-
       await this.scan();
       mark("scan");
       if (this.dead) return;
       try {
-        await Promise.race([document.fonts.ready, sleep(1200)]);
+        await Promise.race([document.fonts.ready, sleep(350)]);
       } catch (_) {}
       mark("fonts");
       this.view.measure();
@@ -3589,22 +3576,17 @@
       this.engine.setModel(model);
       this.model = model;
       mark("mount");
-      const wait = 1500 - (performance.now() - this.t0);
+      const wait = 350 - (performance.now() - this.t0);
       if (wait > 0) await sleep(wait);
       if (this.dead) return;
       this.engine.start();
     }
 
     async scan() {
-      const env = this.env;
-      try {
-        for (const img of document.querySelectorAll('img')) {
-          img.loading = "eager";
-          if (img.dataset && img.dataset.src) img.src = img.dataset.src;
-        }
-      } catch(_) {}
+      // The page has already completed its load event. Avoid forcing lazy images
+      // to load or mutating scroll-reveal styles: both can shift layout mid-capture.
       await nextFrame();
-      await sleep(150);
+      await nextFrame();
       this.view.frozen = null;
     }
 
@@ -3848,4 +3830,9 @@
     },
     debug: { captureModel, detectEnv, Sound },
   };
+
+  // Run the reconstruction automatically once the initial document is ready.
+  // Escape remains the keyboard-only way to return to the live page.
+  if (document.readyState === "complete") start();
+  else window.addEventListener("load", start, { once: true });
 })();

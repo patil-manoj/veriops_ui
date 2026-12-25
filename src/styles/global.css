@@ -2211,17 +2211,3 @@ h2 em {
   }
 }
 
-
-
-/* Native Swarm Rebuild experience */
-.rebuild-entry { margin-top: 26px; }
-.rebuild-launch { display:inline-flex; align-items:center; gap:13px; padding:12px 15px; border:1px solid rgba(217,250,102,.42); background:rgba(217,250,102,.07); color:var(--paper); text-align:left; cursor:pointer; transition:background 180ms ease,border-color 180ms ease,transform 180ms ease; }
-.rebuild-launch:hover { background:rgba(217,250,102,.13); border-color:var(--lime); transform:translateY(-2px); }
-.rebuild-launch:focus-visible { outline:2px solid var(--lime); outline-offset:4px; }
-.rebuild-launch-mark { display:grid; width:34px; height:34px; place-items:center; border:1px solid rgba(217,250,102,.5); border-radius:50%; color:var(--lime); font-size:20px; }
-.rebuild-launch strong,.rebuild-launch small { display:block; }
-.rebuild-launch strong { font-size:12px; font-weight:600; }
-.rebuild-launch small { margin-top:4px; color:#a8b6aa; font-size:9px; }
-.rebuild-launch-arrow { margin-left:10px; color:var(--lime); }
-@media(max-width:680px) { .rebuild-launch { width:100%; } }
-@media(prefers-reduced-motion:reduce) { .rebuild-launch { transition:none; } }

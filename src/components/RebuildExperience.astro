@@ -1,17 +1,3 @@
 ---
 ---
-<div class="rebuild-entry">
-  <button class="rebuild-launch" type="button" data-rebuild-open>
-    <span class="rebuild-launch-mark" aria-hidden="true">✳</span>
-    <span><strong>Rebuild this website</strong><small>Watch the page get reconstructed, layer by layer</small></span>
-    <span class="rebuild-launch-arrow" aria-hidden="true">↗</span>
-  </button>
-</div>
 <script is:inline src="/scripts/swarm-rebuild.js"></script>
-<script>
-  const launch = document.querySelector<HTMLButtonElement>("[data-rebuild-open]");
-  launch?.addEventListener("click", () => {
-    const swarm = (window as typeof window & { __swarmRebuild?: { start: () => void } }).__swarmRebuild;
-    swarm?.start();
-  });
-</script>
