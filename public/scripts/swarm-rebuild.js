@@ -3562,16 +3562,8 @@
       }
       mark("capture");
       if (this.dead) return;
-      // NOW that model is captured, hide underlying page so no duplicate videos/canvases show through
-      try {
-        let hStyle = document.getElementById("__swarm_hide_style");
-        if (!hStyle) {
-          hStyle = document.createElement("style");
-          hStyle.id = "__swarm_hide_style";
-          hStyle.textContent = "html > body > *:not(swarm-rebuild) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }";
-          document.head.appendChild(hStyle);
-        }
-      } catch(_) {}
+      // Keep the real website visible underneath the reconstruction. The animation
+      // is decorative and must never replace or hide live page content.
       this.view.mount(model);
       this.engine.setModel(model);
       this.model = model;
@@ -3580,10 +3572,12 @@
       if (wait > 0) await sleep(wait);
       if (this.dead) return;
       this.engine.start();
-      // Fail-safe: restore the real page even if the reconstruction gets stuck.
+      // Keep the reconstruction translucent so original page text remains readable.
+      this.view.host.style.setProperty("opacity", "0.42", "important");
+      // Always return to the untouched page quickly, even if the animation stalls.
       this.revealTimer = setTimeout(() => {
         if (!this.dead) stop(true);
-      }, 15000);
+      }, 6000);
     }
 
     async scan() {
@@ -3745,8 +3739,6 @@
         for (const u of this.unbinds || []) u();
         this.view.host.remove();
         try {
-          const hStyle = document.getElementById("__swarm_hide_style");
-          if (hStyle) hStyle.remove();
           for (const v of document.querySelectorAll("video")) {
             try { v.play().catch(() => {}); } catch(_) {}
           }
